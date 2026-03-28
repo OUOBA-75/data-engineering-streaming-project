@@ -1,4 +1,6 @@
-\# Plateforme Temps Réel de Traitement des Transactions Bancaires  
+\#  Plateforme Temps Réel de Traitement des Transactions Bancaires
+
+
 
 \*\*Streaming Data Engineering Project (Kafka + PostgreSQL + API + Data Warehouse)\*\*
 
@@ -16,21 +18,21 @@ Ce projet consiste à concevoir et implémenter une \*\*architecture complète d
 
 
 
-\-  Recevoir des transactions en continu (streaming)
+\* Recevoir des transactions en continu (streaming)
 
-\-  Transformer les données en temps réel
+\* Transformer les données en temps réel
 
-\-  Stocker les données dans une base PostgreSQL
+\* Stocker les données dans une base PostgreSQL
 
-\-  Construire un Data Warehouse optimisé
+\* Construire un Data Warehouse optimisé
 
-\-  Créer des datamarts métiers (finance, risque)
+\* Créer des datamarts métiers (finance, risque)
 
-\-  Exposer les données via une API REST sécurisée
+\* Exposer les données via une API REST sécurisée
 
-\-  Assurer la qualité des données et les tests
+\* Assurer la qualité des données et les tests
 
-\-  Mettre en place un système de logging
+\* Mettre en place un système de logging
 
 
 
@@ -38,125 +40,79 @@ Ce projet consiste à concevoir et implémenter une \*\*architecture complète d
 
 
 
-\## Architecture globale
+\##  Architecture globale
+
+
+
+```
 
 SOURCE (simulateur transactions)
 
-↓
+&#x20;       ↓
 
 KAFKA (Streaming temps réel)
 
-↓
+&#x20;       ↓
 
 CONSUMER Python (ETL temps réel)
 
-↓
+&#x20;       ↓
 
 POSTGRESQL (Stockage)
 
-↓
+&#x20;       ↓
 
 DATA WAREHOUSE
 
-↓
+&#x20;       ↓
 
 DATAMARTS (Finance / Risque)
 
-↓
+&#x20;       ↓
 
 API REST (Flask)
 
-↓
+&#x20;       ↓
 
 UTILISATEURS / BI
 
-
-
-\## Structure du projet
-
+```
 
 
 
+\---
+
+
+
+\##  Structure du projet
+
+
+
+```
 
 data\_engineering\_project2/
 
 │
 
-├── producer/
+├── producer/          # Génération temps réel (Kafka)
 
-│ └── producer.py # Génération des données temps réel (Kafka)
+├── consumer/          # ETL + insertion PostgreSQL
 
-│
+├── database/          # Connexion DB
 
-├── consumer/
+├── api/               # API REST
 
-│ └── consumer.py # Consommation + ETL + insertion PostgreSQL
+├── sql/               # Data Warehouse \& Datamarts
 
-│
+├── tests/             # Tests unitaires
 
-├── database/
+├── docker/            # Kafka + PostgreSQL
 
-│ └── db.py # Connexion PostgreSQL
-
-│
-
-├── api/
-
-│ └── app.py # API REST sécurisée
-
-│
-
-├── sql/
-
-│ └── warehouse.sql # Data Warehouse + Datamarts
-
-│
-
-├── tests/
-
-│ └── test\_pipeline.py # Tests unitaires
-
-│
-
-├── docker/
-
-│ └── docker-compose.yml # Kafka + Zookeeper + PostgreSQL
-
-│
-
-├── logs/
-
-│ └── pipeline.log # Logs du pipeline
-
-│
+├── logs/              # Logs pipeline
 
 └── README.md
 
-
-
-
-
-\---
-
-
-
-\## ⚙️ Technologies utilisées
-
-
-
-\- \*\*Python\*\* (ETL, API)
-
-\- \*\*Apache Kafka\*\* (Streaming)
-
-\- \*\*PostgreSQL\*\* (Stockage \& Data Warehouse)
-
-\- \*\*Docker\*\* (Orchestration des services)
-
-\- \*\*Flask\*\* (API REST)
-
-\- \*\*Pytest\*\* (Tests)
-
-\- \*\*Logging\*\* (Suivi des traitements)
+```
 
 
 
@@ -164,87 +120,87 @@ data\_engineering\_project2/
 
 
 
-\## MODULE 1 : Simulation temps réel (Kafka Producer)
+\##  Technologies utilisées
 
 
 
-\- Génération continue de transactions bancaires  
+\* Python (Kafka, ETL, API)
 
-\- Envoi vers le topic Kafka `transactions`  
+\* Apache Kafka (Streaming)
 
+\* PostgreSQL (Stockage \& Data Warehouse)
 
+\* Docker (Orchestration)
 
-Exemple de données :
+\* Flask (API REST)
 
+\* Pytest (Tests)
 
-
-```json
-
-{
-
-&#x20; "compte\_id": 123,
-
-&#x20; "montant": 2500.75,
-
-&#x20; "type": "depot"
-
-}
+\* Logging
 
 
 
+\---
 
 
 
-
-\##  MODULE 2 : Consumer + ETL temps réel
-
-Lecture des données depuis Kafka
-
-Transformation métier :
-
-type\_flux (crédit/débit)
-
-détection fraude (montant > 4000)
-
-Validation des données
+\##  Modules du projet
 
 
 
-MODULE 3 : Stockage PostgreSQL
-
-Connexion via psycopg2
-
-Insertion automatique dans la table transactions\_stream
-
-Stockage en temps réel des données transformées
+\### 1. Streaming (Kafka Producer)
 
 
 
-MODULE 4 : Data Warehouse \& Datamarts
+\* Simulation de transactions en temps réel
 
-&#x20;Data Warehouse
-
-Table : dw\_transactions
-
-Ajout des dimensions temporelles :
-
-date
-
-mois
-
-année
+\* Envoi continu vers Kafka
 
 
 
+\### 2. Consumer + ETL temps réel
 
 
-&#x20;Datamart Finance
 
-Volume total des transactions
+\* Lecture depuis Kafka
 
-Nombre de transactions
+\* Transformation métier :
 
-Montant moyen
+
+
+&#x20; \* type\_flux (crédit/débit)
+
+&#x20; \* détection fraude (> 4000)
+
+\* Validation des données
+
+
+
+\### 3. Stockage PostgreSQL
+
+
+
+\* Insertion automatique dans `transactions\_stream`
+
+\* Persistance des données transformées
+
+
+
+\### 4. Data Warehouse \& Datamarts
+
+
+
+\* Table : `dw\_transactions`
+
+\* Ajout dimensions temporelles (date, mois, année)
+
+
+
+\*\*Datamart Finance :\*\*
+
+
+
+```sql
 
 SELECT date, COUNT(\*), SUM(montant), AVG(montant)
 
@@ -252,11 +208,15 @@ FROM dw\_transactions
 
 GROUP BY date;
 
+```
 
 
-⚠️ Datamart Risque
 
-Détection des transactions suspectes
+\*\*Datamart Risque :\*\*
+
+
+
+```sql
 
 SELECT \*
 
@@ -264,179 +224,151 @@ FROM dw\_transactions
 
 WHERE fraude = TRUE;
 
-
-
-&#x20;Optimisation
-
-Index sur :
-
-compte\_id
-
-date
+```
 
 
 
-
-
-MODULE 5 : API REST
-
-
-
-Endpoints disponibles :
+\* Optimisation avec index (compte\_id, date)
 
 
 
-/transactions → toutes les transactions
-
-/fraude → transactions suspectes
-
-/stats → statistiques
-
-/secure-transactions → accès sécurisé
+\### 5. API REST
 
 
 
-🔐 Sécurité API
+\* `/transactions`
 
-Mise en place d'une clé API
+\* `/fraude`
 
+\* `/stats`
 
-
-&#x20;MODULE 6 : Qualité des données
-
-Vérification des valeurs nulles
-
-Détection d’anomalies (fraude)
-
-Nettoyage en temps réel
+\* `/secure-transactions`
 
 
 
-
-
-&#x20;MODULE 7 : Tests
-
-Tests unitaires avec pytest
-
-Vérification logique métier
-
-Validation des transformations
-
-pytest
+\### 6. Qualité des données
 
 
 
-&#x20;MODULE 8 : Logging
+\* Vérification valeurs nulles
 
-Journalisation des traitements dans pipeline.log
-
-
-
-Exemple :
+\* Détection anomalies
 
 
 
-2026-03-27 22:00:01 - INFO - Stocké : {...}
+\### 7. Tests
 
 
 
+\* Tests unitaires avec pytest
 
 
-&#x20;Exécution du projet
 
-1\. Lancer Docker
+\### 8. Logging
+
+
+
+\* Suivi des traitements dans `pipeline.log`
+
+
+
+\---
+
+
+
+\##  Exécution du projet
+
+
+
+```bash
 
 docker-compose up
 
-
-
-2\. Lancer le producer
-
 python producer/producer.py
-
-
-
-3\. Lancer le consumer
 
 python consumer/consumer.py
 
-
-
-4\. Lancer l’API
-
 python api/app.py
 
-
-
-5\. Tester l’API
-
-
-
-&#x20;http://127.0.0.1:5000
+```
 
 
 
-&#x20;Compétences démontrées
-
-Architecture Data Engineering complète
-
-Streaming temps réel avec Kafka
-
-ETL dynamique en Python
-
-Modélisation Data Warehouse
-
-Création de datamarts métiers
-
-Développement d’API REST
-
-Gestion de la qualité des données
-
-Sécurisation des accès
-
-Tests et logging
-
-Utilisation de Docker
+&#x20;API disponible sur : http://127.0.0.1:5000
 
 
 
-Points forts du projet
-
-✔️ Pipeline temps réel complet
-
-✔️ Architecture proche des environnements bancaires
-
-✔️ Gestion des données sensibles (fraude)
-
-✔️ Automatisation du traitement
-
-✔️ Exposition des données via API
-
-✔️ Code structuré et modulaire
+\---
 
 
 
-Perspectives d’amélioration
-
-Intégration Apache Spark (Big Data)
-
-Mise en place Airflow pour orchestration avancée
-
-Authentification JWT pour API
-
-Monitoring avancé (Prometheus/Grafana)
+\##  Compétences démontrées
 
 
 
+\* Data Engineering temps réel
+
+\* Streaming avec Kafka
+
+\* ETL dynamique Python
+
+\* Data Warehouse \& Datamarts
+
+\* API REST
+
+\* Qualité des données
+
+\* Docker \& architecture distribuée
 
 
-👤 Auteur
+
+\---
+
+
+
+\##  Points forts
+
+
+
+\* Pipeline temps réel complet
+
+\* Architecture proche des systèmes bancaires
+
+\* Détection de fraude
+
+\* Automatisation et modularité
+
+
+
+\---
+
+
+
+\##  Perspectives
+
+
+
+\* Apache Spark (Big Data)
+
+\* Airflow (orchestration)
+
+\* Authentification JWT
+
+\* Monitoring (Prometheus / Grafana)
+
+
+
+\---
+
+
+
+\## 👤 Auteur
 
 
 
 OUOBA Djandjoa
 
-Ingénieur Statisticien Économiste | Data Engineer
+Ingénieur Statisticien Économiste | Data Scientist | Data Engineer | Big Data
 
 
 
